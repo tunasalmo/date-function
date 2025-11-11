@@ -1,0 +1,179 @@
+/* full stylesheet with glassmorphism, animated gradient background and falling stars */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html, body {
+    height: 100%;
+}
+
+/* animated gradient background */
+body {
+    font-family: Arial, sans-serif;
+    color: #333;
+    padding: 20px;
+    /* multi-color gradient with slow smooth transition */
+    background: linear-gradient(120deg, #0f1724, #1f3a93, #b21f1f, #f7c948);
+    background-size: 400% 400%;
+    animation: gradientShift 18s ease infinite;
+    position: relative;
+    overflow-x: hidden;
+}
+
+/* star layers using pseudo elements so no HTML change required */
+body::before,
+body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    mix-blend-mode: screen;
+    z-index: 0;
+}
+
+/* small star field that slowly drifts down */
+body::before {
+    background-image:
+        radial-gradient(white 1px, transparent 2px),
+        radial-gradient(white 1px, transparent 2px),
+        radial-gradient(white 1px, transparent 2px);
+    background-size: 120px 120px, 260px 260px, 420px 420px;
+    opacity: 0.6;
+    animation: starsDrift 14s linear infinite;
+    filter: drop-shadow(0 0 4px rgba(255,255,255,0.08));
+}
+
+/* occasional falling streaks (shooting stars) */
+body::after {
+    /* multiple thin streaks using linear-gradients placed at different positions */
+    background-image:
+      linear-gradient(90deg, rgba(255,255,255,0.0) 0%, rgba(255,255,255,0.9) 50%, rgba(255,255,255,0.0) 100%),
+      linear-gradient(90deg, rgba(255,255,255,0.0) 0%, rgba(255,255,255,0.8) 50%, rgba(255,255,255,0.0) 100%),
+      linear-gradient(90deg, rgba(255,255,255,0.0) 0%, rgba(255,255,255,0.6) 50%, rgba(255,255,255,0.0) 100%);
+    background-repeat: no-repeat;
+    background-size: 160px 4px, 220px 3px, 120px 2px;
+    background-position: -20% 10%, -10% -30%, -50% -60%;
+    opacity: 0.9;
+    animation: shoots 6s linear infinite;
+    filter: blur(0.5px);
+}
+
+/* glassmorphism for header and main */
+header {
+    background: rgba(255,255,255,0.08);
+    color: #fff;
+    padding: 14px 20px;
+    text-align: center;
+    margin-bottom: 20px;
+    border-radius: 12px;
+    border: 1px solid rgba(255,255,255,0.12);
+    backdrop-filter: blur(8px) saturate(140%);
+    box-shadow: 0 8px 32px rgba(15, 23, 36, 0.45);
+    position: relative;
+    z-index: 1;
+}
+
+
+.container {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    grid-template-rows: repeat(5, 1fr);
+    gap: 8px;
+}
+    
+main {
+    grid-column: span 3 / span 3;
+    grid-row: span 3 / span 3;
+    grid-column-start: 2;
+    grid-row-start: 2;
+}
+        
+
+main {
+    background: linear-gradient(135deg, rgba(255,255,255,0.06), rgba(255,255,255,0.03));
+    padding: 24px;
+    border-radius: 12px;
+    box-shadow: 0 10px 40px rgba(8, 12, 20, 0.5);
+    border: 1px solid rgba(255,255,255,0.08);
+    backdrop-filter: blur(10px) saturate(130%);
+    position: relative;
+    z-index: 1;
+    margin: 0 auto;
+    max-width: 600px;
+}
+
+.hari-tanggal {
+    margin-top: 20px;
+    margin-bottom: 10px;
+}
+
+/* keep headings readable on colorful background */
+.hari-tanggal h3 {
+    font-size: 1.5em;
+    text-align: center;
+    margin: 10px 0;
+    color: #f4f7fb;
+}
+
+/* small adjustments */
+.jam {
+    text-align: center;
+    font-size: 2em;
+    margin-top: 10px;
+    color: #e8f0ff;
+}
+
+
+footer {
+    text-align: center;
+    margin-top: 20px;
+    font-size: 0.9em;
+    color: #d2d8e6;
+    position: relative;
+    z-index: 1;
+}
+
+/* Keyframes */
+@keyframes gradientShift {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+@keyframes starsDrift {
+    0% { background-position: 0 -0px, 0 -0px, 0 0px; }
+    100% { background-position: 0 1200px, 0 800px, 0 400px; }
+}
+
+/* shooting stars animation: move diagonal across screen and reset */
+@keyframes shoots {
+    0% {
+        background-position: -20% -10%, -10% -40%, -50% -90%;
+        opacity: 0;
+    }
+    10% {
+        opacity: 0.9;
+    }
+    50% {
+        background-position: 30% 40%, 50% 60%, 80% 100%;
+        opacity: 0.6;
+    }
+    100% {
+        background-position: 130% 140%, 150% 160%, 180% 180%;
+        opacity: 0;
+    }
+}
+
+/* optional: subtle twinkle on small elements */
+@media (prefers-reduced-motion: no-preference) {
+    .jam-sekarang, .hari-tanggal h3 {
+        animation: gentleGlow 6s ease-in-out infinite;
+    }
+    @keyframes gentleGlow {
+        0%,100% { text-shadow: 0 0 0 rgba(255,255,255,0); }
+        50% { text-shadow: 0 4px 18px rgba(200,230,255,0.12); }
+    }
+}
